@@ -1,0 +1,13 @@
+{
+  "name": "cfcms-dev-lvh-me",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "void": "1.18.1",
+    "vite": "^8.4.2"
+  }
+}

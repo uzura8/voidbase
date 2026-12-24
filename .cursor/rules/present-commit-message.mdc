@@ -1,0 +1,20 @@
+---
+description: After source changes, present a proposed commit message without committing
+alwaysApply: true
+---
+
+# Present a commit message after source changes
+
+When you change source or other repository files, end the reply by presenting a proposed commit message.
+
+- Do not commit unless the user explicitly asks.
+- Write the message in the repository's existing style. Focus on why the change was made.
+- Keep it to 1–2 sentences.
+- If several unrelated changes are present, propose one message per commit, and say which files belong to each.
+- If nothing in the repository changed, do not propose a commit message.
+
+Example:
+
+```
+Switch package management from npm to pnpm so local installs and CI share one lockfile.
+```
