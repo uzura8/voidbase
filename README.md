@@ -1,8 +1,8 @@
-# CFCMS
+# voidbase
 
-このリポジトリは、現時点では **Void プロジェクトの雛形** です。Cloudflare Workers 上で動く CMS をこれから作るための土台であり、CMS 本体の画面や機能はまだ入っていません。
+Cloudflare Workers 向けの Void ボイラープレートです。D1 とデプロイ手順を含み、ここからアプリを足していけます。
 
-雛形として入っているものは次のとおりです。
+入っているものは次のとおりです。
 
 - Void 1.18.1（Vite + Cloudflare Workers）
 - D1（SQLite）とデモ用の `posts` テーブル
@@ -15,6 +15,8 @@
 - Node.js 24.22 以上、または 26.12 以上
 - pnpm
 - デプロイする場合は Cloudflare アカウント
+
+ローカル起動だけなら、Cloudflare アカウントは不要です。アカウントは [Cloudflare のサインアップ](https://dash.cloudflare.com/sign-up) から作れます。
 
 ## セットアップ
 
@@ -58,6 +60,9 @@ pnpm run build
 # Void CLI を実行する
 pnpm void <command>
 
+# Cloudflare に接続する
+pnpm void connect --platform cloudflare
+
 # マイグレーションの適用状況を見る
 pnpm void db status
 
@@ -94,7 +99,9 @@ pnpm void connect --platform cloudflare
 pnpm void deploy --platform cloudflare
 ```
 
-`main` へ push すると、`.github/workflows/void-deploy.yml` が Cloudflare へデプロイします。GitHub の Secrets に `CLOUDFLARE_API_TOKEN` が必要です。トークンが複数アカウントに届く場合は、`CLOUDFLARE_ACCOUNT_ID` も Secrets に入れます。
+初回デプロイのあと、`void.lock.json` に D1 などのリソース ID が入ります。このファイルは各環境で保持し、Git には上げません。
+
+GitHub Actions で出す場合は、`.github/workflows/void-deploy.yml` を使います。Secrets に `CLOUDFLARE_API_TOKEN` を入れます。トークンが複数アカウントに届く場合は、`CLOUDFLARE_ACCOUNT_ID` も入れます。CI では、その環境用の `void.lock.json` を Git 以外から復元してからデプロイします。
 
 ## ドキュメント
 
